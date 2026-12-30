@@ -1,0 +1,21 @@
+services:
+  - type: worker
+    name: telegram-referral-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: CHANNEL_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_PATH
+        value: /var/data/referrals.sqlite3
+    disk:
+      name: referral-data
+      mountPath: /var/data
+      sizeGB: 1
